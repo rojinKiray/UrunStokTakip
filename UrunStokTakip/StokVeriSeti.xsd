@@ -1,0 +1,144 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<xs:schema id="StokVeriSeti" targetNamespace="http://tempuri.org/StokVeriSeti.xsd" xmlns:mstns="http://tempuri.org/StokVeriSeti.xsd" xmlns="http://tempuri.org/StokVeriSeti.xsd" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata" xmlns:msprop="urn:schemas-microsoft-com:xml-msprop" attributeFormDefault="qualified" elementFormDefault="qualified">
+  <xs:annotation>
+    <xs:appinfo source="urn:schemas-microsoft-com:xml-msdatasource">
+      <DataSource DefaultConnectionIndex="0" FunctionsComponentName="QueriesTableAdapter" Modifier="AutoLayout, AnsiClass, Class, Public" SchemaSerializationMode="IncludeSchema" xmlns="urn:schemas-microsoft-com:xml-msdatasource">
+        <Connections>
+          <Connection AppSettingsObjectName="Web.config" AppSettingsPropertyName="UrunTakipDBConnectionString" ConnectionStringObject="" IsAppSettingsProperty="true" Modifier="Assembly" Name="UrunTakipDBConnectionString (Web.config)" ParameterPrefix="@" PropertyReference="AppConfig.System.Configuration.ConfigurationManager.0.ConnectionStrings.UrunTakipDBConnectionString.ConnectionString" Provider="Microsoft.Data.SqlClient" />
+        </Connections>
+        <Tables>
+          <TableAdapter BaseClass="System.ComponentModel.Component" DataAccessorModifier="AutoLayout, AnsiClass, Class, Public" DataAccessorName="UrunRaporTableAdapter" GeneratorDataComponentClassName="UrunRaporTableAdapter" Name="UrunRapor" UserDataComponentName="UrunRaporTableAdapter">
+            <MainSource>
+              <DbSource ConnectionRef="UrunTakipDBConnectionString (Web.config)" DbObjectType="Unknown" FillMethodModifier="Public" FillMethodName="Fill" GenerateMethods="Both" GenerateShortCommands="false" GeneratorGetMethodName="GetData" GeneratorSourceName="Fill" GetMethodModifier="Public" GetMethodName="GetData" QueryType="Rowset" ScalarCallRetval="System.Object, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" UseOptimisticConcurrency="false" UserGetMethodName="GetData" UserSourceName="Fill">
+                <SelectCommand>
+                  <DbCommand CommandType="Text" ModifiedByUser="true">
+                    <CommandText>SELECT U.UrunAdi, K.KategoriAdi, U.Fiyat, U.StokAdedi FROM Urunler AS U INNER JOIN Kategoriler AS K ON U.KategoriID = K.KategoriID</CommandText>
+                    <Parameters />
+                  </DbCommand>
+                </SelectCommand>
+              </DbSource>
+            </MainSource>
+            <Mappings>
+              <Mapping SourceColumn="UrunAdi" DataSetColumn="UrunAdi" />
+              <Mapping SourceColumn="KategoriAdi" DataSetColumn="KategoriAdi" />
+              <Mapping SourceColumn="Fiyat" DataSetColumn="Fiyat" />
+              <Mapping SourceColumn="StokAdedi" DataSetColumn="StokAdedi" />
+            </Mappings>
+            <Sources />
+          </TableAdapter>
+          <TableAdapter BaseClass="System.ComponentModel.Component" DataAccessorModifier="AutoLayout, AnsiClass, Class, Public" DataAccessorName="KategoriRaporTableAdapter" GeneratorDataComponentClassName="KategoriRaporTableAdapter" Name="KategoriRapor" UserDataComponentName="KategoriRaporTableAdapter">
+            <MainSource>
+              <DbSource ConnectionRef="UrunTakipDBConnectionString (Web.config)" DbObjectName="UrunTakipDB.dbo.Kategoriler" DbObjectType="Table" FillMethodModifier="Public" FillMethodName="Fill" GenerateMethods="Both" GenerateShortCommands="false" GeneratorGetMethodName="GetData" GeneratorSourceName="Fill" GetMethodModifier="Public" GetMethodName="GetData" QueryType="Rowset" ScalarCallRetval="System.Object, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" UseOptimisticConcurrency="false" UserGetMethodName="GetData" UserSourceName="Fill">
+                <SelectCommand>
+                  <DbCommand CommandType="Text" ModifiedByUser="true">
+                    <CommandText>SELECT K.KategoriAdi, COUNT(U.UrunID) AS UrunSayisi, ISNULL(SUM(U.StokAdedi), 0) AS ToplamStok FROM Kategoriler AS K LEFT JOIN Urunler AS U ON K.KategoriID = U.KategoriID GROUP BY K.KategoriAdi</CommandText>
+                    <Parameters />
+                  </DbCommand>
+                </SelectCommand>
+              </DbSource>
+            </MainSource>
+            <Mappings>
+              <Mapping SourceColumn="KategoriAdi" DataSetColumn="KategoriAdi" />
+              <Mapping SourceColumn="UrunSayisi" DataSetColumn="UrunSayisi" />
+              <Mapping SourceColumn="ToplamStok" DataSetColumn="ToplamStok" />
+            </Mappings>
+            <Sources />
+          </TableAdapter>
+          <TableAdapter BaseClass="System.ComponentModel.Component" DataAccessorModifier="AutoLayout, AnsiClass, Class, Public" DataAccessorName="HareketRaporTableAdapter" GeneratorDataComponentClassName="HareketRaporTableAdapter" Name="HareketRapor" UserDataComponentName="HareketRaporTableAdapter">
+            <MainSource>
+              <DbSource ConnectionRef="UrunTakipDBConnectionString (Web.config)" DbObjectType="Unknown" FillMethodModifier="Public" FillMethodName="Fill" GenerateMethods="Both" GenerateShortCommands="false" GeneratorGetMethodName="GetData" GeneratorSourceName="Fill" GetMethodModifier="Public" GetMethodName="GetData" QueryType="Rowset" ScalarCallRetval="System.Object, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" UseOptimisticConcurrency="false" UserGetMethodName="GetData" UserSourceName="Fill">
+                <SelectCommand>
+                  <DbCommand CommandType="Text" ModifiedByUser="true">
+                    <CommandText>SELECT H.HareketTarihi, U.UrunAdi, H.HareketTuru, H.Miktar, H.Aciklama FROM StokHareketleri AS H INNER JOIN Urunler AS U ON H.UrunID = U.UrunID</CommandText>
+                    <Parameters />
+                  </DbCommand>
+                </SelectCommand>
+              </DbSource>
+            </MainSource>
+            <Mappings>
+              <Mapping SourceColumn="HareketTarihi" DataSetColumn="HareketTarihi" />
+              <Mapping SourceColumn="UrunAdi" DataSetColumn="UrunAdi" />
+              <Mapping SourceColumn="HareketTuru" DataSetColumn="HareketTuru" />
+              <Mapping SourceColumn="Miktar" DataSetColumn="Miktar" />
+              <Mapping SourceColumn="Aciklama" DataSetColumn="Aciklama" />
+            </Mappings>
+            <Sources />
+          </TableAdapter>
+        </Tables>
+        <Sources />
+      </DataSource>
+    </xs:appinfo>
+  </xs:annotation>
+  <xs:element name="StokVeriSeti" msdata:IsDataSet="true" msdata:UseCurrentLocale="true" msprop:Generator_UserDSName="StokVeriSeti" msprop:EnableTableAdapterManager="true" msprop:Generator_DataSetName="StokVeriSeti">
+    <xs:complexType>
+      <xs:choice minOccurs="0" maxOccurs="unbounded">
+        <xs:element name="UrunRapor" msprop:Generator_RowClassName="UrunRaporRow" msprop:Generator_RowEvHandlerName="UrunRaporRowChangeEventHandler" msprop:Generator_RowDeletedName="UrunRaporRowDeleted" msprop:Generator_RowDeletingName="UrunRaporRowDeleting" msprop:Generator_RowEvArgName="UrunRaporRowChangeEvent" msprop:Generator_TablePropName="UrunRapor" msprop:Generator_RowChangedName="UrunRaporRowChanged" msprop:Generator_UserTableName="UrunRapor" msprop:Generator_RowChangingName="UrunRaporRowChanging" msprop:Generator_TableClassName="UrunRaporDataTable" msprop:Generator_TableVarName="tableUrunRapor">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="UrunAdi" msprop:Generator_UserColumnName="UrunAdi" msprop:Generator_ColumnPropNameInTable="UrunAdiColumn" msprop:Generator_ColumnPropNameInRow="UrunAdi" msprop:Generator_ColumnVarNameInTable="columnUrunAdi">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="100" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="KategoriAdi" msprop:Generator_UserColumnName="KategoriAdi" msprop:Generator_ColumnPropNameInTable="KategoriAdiColumn" msprop:Generator_ColumnPropNameInRow="KategoriAdi" msprop:Generator_ColumnVarNameInTable="columnKategoriAdi">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="50" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="Fiyat" msprop:Generator_UserColumnName="Fiyat" msprop:Generator_ColumnPropNameInTable="FiyatColumn" msprop:Generator_ColumnPropNameInRow="Fiyat" msprop:Generator_ColumnVarNameInTable="columnFiyat" type="xs:decimal" />
+              <xs:element name="StokAdedi" msprop:Generator_UserColumnName="StokAdedi" msprop:Generator_ColumnPropNameInTable="StokAdediColumn" msprop:Generator_ColumnPropNameInRow="StokAdedi" msprop:Generator_ColumnVarNameInTable="columnStokAdedi" type="xs:int" />
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+        <xs:element name="KategoriRapor" msprop:Generator_RowEvHandlerName="KategoriRaporRowChangeEventHandler" msprop:Generator_RowDeletedName="KategoriRaporRowDeleted" msprop:Generator_RowDeletingName="KategoriRaporRowDeleting" msprop:Generator_RowEvArgName="KategoriRaporRowChangeEvent" msprop:Generator_TablePropName="KategoriRapor" msprop:Generator_RowChangedName="KategoriRaporRowChanged" msprop:Generator_RowChangingName="KategoriRaporRowChanging" msprop:Generator_TableClassName="KategoriRaporDataTable" msprop:Generator_RowClassName="KategoriRaporRow" msprop:Generator_TableVarName="tableKategoriRapor" msprop:Generator_UserTableName="KategoriRapor">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="KategoriAdi" msprop:Generator_ColumnPropNameInRow="KategoriAdi" msprop:Generator_ColumnPropNameInTable="KategoriAdiColumn" msprop:Generator_ColumnVarNameInTable="columnKategoriAdi" msprop:Generator_UserColumnName="KategoriAdi">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="50" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="UrunSayisi" msdata:ReadOnly="true" msprop:Generator_ColumnPropNameInRow="UrunSayisi" msprop:Generator_ColumnPropNameInTable="UrunSayisiColumn" msprop:Generator_ColumnVarNameInTable="columnUrunSayisi" msprop:Generator_UserColumnName="UrunSayisi" type="xs:int" minOccurs="0" />
+              <xs:element name="ToplamStok" msdata:ReadOnly="true" msprop:Generator_ColumnPropNameInRow="ToplamStok" msprop:Generator_ColumnPropNameInTable="ToplamStokColumn" msprop:Generator_ColumnVarNameInTable="columnToplamStok" msprop:Generator_UserColumnName="ToplamStok" type="xs:int" minOccurs="0" />
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+        <xs:element name="HareketRapor" msprop:Generator_RowEvHandlerName="HareketRaporRowChangeEventHandler" msprop:Generator_RowDeletedName="HareketRaporRowDeleted" msprop:Generator_RowDeletingName="HareketRaporRowDeleting" msprop:Generator_RowEvArgName="HareketRaporRowChangeEvent" msprop:Generator_TablePropName="HareketRapor" msprop:Generator_RowChangedName="HareketRaporRowChanged" msprop:Generator_RowChangingName="HareketRaporRowChanging" msprop:Generator_TableClassName="HareketRaporDataTable" msprop:Generator_RowClassName="HareketRaporRow" msprop:Generator_TableVarName="tableHareketRapor" msprop:Generator_UserTableName="HareketRapor">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="HareketTarihi" msprop:Generator_ColumnPropNameInRow="HareketTarihi" msprop:Generator_ColumnPropNameInTable="HareketTarihiColumn" msprop:Generator_ColumnVarNameInTable="columnHareketTarihi" msprop:Generator_UserColumnName="HareketTarihi" type="xs:dateTime" />
+              <xs:element name="UrunAdi" msprop:Generator_ColumnPropNameInRow="UrunAdi" msprop:Generator_ColumnPropNameInTable="UrunAdiColumn" msprop:Generator_ColumnVarNameInTable="columnUrunAdi" msprop:Generator_UserColumnName="UrunAdi">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="100" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="HareketTuru" msprop:Generator_ColumnPropNameInRow="HareketTuru" msprop:Generator_ColumnPropNameInTable="HareketTuruColumn" msprop:Generator_ColumnVarNameInTable="columnHareketTuru" msprop:Generator_UserColumnName="HareketTuru">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="10" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="Miktar" msprop:Generator_ColumnPropNameInRow="Miktar" msprop:Generator_ColumnPropNameInTable="MiktarColumn" msprop:Generator_ColumnVarNameInTable="columnMiktar" msprop:Generator_UserColumnName="Miktar" type="xs:int" />
+              <xs:element name="Aciklama" msprop:Generator_ColumnPropNameInRow="Aciklama" msprop:Generator_ColumnPropNameInTable="AciklamaColumn" msprop:Generator_ColumnVarNameInTable="columnAciklama" msprop:Generator_UserColumnName="Aciklama" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="200" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+      </xs:choice>
+    </xs:complexType>
+  </xs:element>
+</xs:schema>
